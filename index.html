@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14182b">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<title>Cross Road Equipos</title>
+<!-- Basado en el tutorial Crossy Road con Three.js: https://youtu.be/vNr3_hQ3Bws -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<script src="js/peer-fallback.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="hud" class="hidden"></div>
+<div id="banner"></div>
+<div id="controls" class="hidden">
+  <button data-d="forward" aria-label="Adelante">▲</button>
+  <button data-d="left" aria-label="Izquierda">◀</button>
+  <button data-d="backward" aria-label="Atrás">▼</button>
+  <button data-d="right" aria-label="Derecha">▶</button>
+</div>
+<button id="spec" class="alt hidden">👁 Ver otro jugador</button>
+<div id="soloBar" class="hidden"><button id="next"></button><button id="exit" class="alt">Salir</button></div>
+
+<div id="home" class="screen">
+  <div class="card">
+    <h1>CROSS ROAD<br>EQUIPOS</h1>
+    <button id="solo">▶ Jugar solo</button>
+    <hr class="separator">
+    <input id="name" maxlength="12" placeholder="Tu nombre" autocomplete="off">
+    <input id="room" maxlength="5" placeholder="Código de sala" autocomplete="off" class="room-input">
+    <div class="row">
+      <button class="t1" data-team="1">Equipo Azul</button>
+      <button class="t2" data-team="2">Equipo Naranja</button>
+    </div>
+    <div class="err" id="err"></div>
+    <hr class="separator">
+    <button id="create">Crear sala (admin)</button>
+  </div>
+</div>
+
+<aside id="panel" class="hidden">
+  <div class="mut centered">CÓDIGO DE SALA</div>
+  <div id="code" class="px">·····</div>
+  <div id="lobbyBox" class="lobby-box">
+    <div id="qr"></div>
+    <label class="mut">Modalidad<select id="ffa"><option value="">Por equipos</option><option value="1">Individual (todos contra todos)</option></select></label>
+    <button id="copy" class="alt">Copiar enlace de invitación</button>
+    <div class="row">
+      <label class="mut">Niveles<select id="nLevels"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>
+      <label class="mut">Eliminados<select id="mode"><option value="out">Quedan fuera</option><option value="revive">Reviven cada nivel</option></select></label>
+    </div>
+  </div>
+  <button id="main" disabled>Esperando jugadores…</button>
+  <div class="team" id="team1"></div>
+  <div class="team" id="team2"></div>
+  <div class="team"><h3>ELIMINACIONES</h3><div id="feed" class="mut">Nadie todavía</div></div>
+</aside>
+
+<script type="module" src="js/game.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>
